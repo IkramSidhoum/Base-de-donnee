@@ -19,3 +19,19 @@ SELECT L.Titre
 FROM Livres L , Categorie C
 where L.ID_categorie = C.ID_categorie
 and  C.Nom_categorie = 'Informatique';
+
+Select Nom
+from Auteur a 
+join Redaction_livre r
+on a.ID_auteur = r.ID_Auteur
+join Livres l on r.ISBN = l.ISBN
+join Categorie c on l.ID_categorie = c.ID_categorie
+where Nom_categorie = 'Informatique'
+
+Select titre
+from Adresse_maison_edition a
+join Maison_edition m
+on a.ID_adresse_maison_edition = m.ID_adresse_maison_edition
+join Livres l on l.ID_maison_edition = m.ID_maison_edition
+where Pays = 'France'
+
